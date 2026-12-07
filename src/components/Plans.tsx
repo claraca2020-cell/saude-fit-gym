@@ -186,7 +186,7 @@ function PlanColumn({
           </div>
       </div>
 
-{slides.length > 1 && (
+      {slides.length > 1 && (
         <div className="mt-6 flex items-center justify-between border-t border-current/10 pt-4">
           <button
             type="button"
