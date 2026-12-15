@@ -15,57 +15,32 @@ type PlanSlide = {
 
 const BIKE_CHECKINS = ['4 check-ins Bike Indoor', '12 check-ins Bike Indoor por + R$ 30']
 
-const FAMILIA_RECORRENTE_FEATURES = [
+const QUADRIMESTRAL_RECORRENTE_FEATURES = [
   'Adesão grátis, sem taxa de matrícula',
-  '12 meses',
-  '1ª parcela à vista + 11x no crédito recorrente',
+  '4 meses',
+  '1ª mensalidade no débito ou Pix + 3 automáticas no cartão de crédito',
+  'Não compromete o limite total do cartão',
   'Cancelamento com 30 dias, sem multa',
   ...BIKE_CHECKINS,
-]
-
-const FAMILIA_AVISTA_FEATURES = [
-  'Adesão grátis, sem taxa de matrícula',
-  '12 meses',
-  '1ª parcela à vista + 11x no crédito à vista parcelado',
-  'Cancelamento com 30 dias, sem multa',
-  ...BIKE_CHECKINS,
-]
-
-const FAMILIA_RECORRENTE: PlanSlide[] = [
-  { title: '2 pessoas', price: '134,90', unit: 'por pessoa/mês', features: FAMILIA_RECORRENTE_FEATURES },
-  { title: '3 pessoas', price: '129,90', unit: 'por pessoa/mês', features: FAMILIA_RECORRENTE_FEATURES },
-  { title: '4 pessoas ou mais', price: '124,90', unit: 'por pessoa/mês', features: FAMILIA_RECORRENTE_FEATURES },
-]
-
-const FAMILIA_AVISTA: PlanSlide[] = [
-  { title: '2 pessoas', price: '119,90', unit: 'por pessoa/mês', badge: 'Economize R$ 360', features: FAMILIA_AVISTA_FEATURES },
-  { title: '3 pessoas', price: '114,90', unit: 'por pessoa/mês', badge: 'Economize R$ 540', features: FAMILIA_AVISTA_FEATURES },
-  { title: '4 pessoas ou mais', price: '109,90', unit: 'por pessoa/mês', badge: 'Economize R$ 720', features: FAMILIA_AVISTA_FEATURES },
 ]
 
 const INDIVIDUAL: PlanSlide[] = [
   {
-    title: 'Fit Anual Recorrente',
+    title: 'Quadrimestral Recorrente',
     price: '139,90',
     unit: 'por mês',
     badge: 'Recomendado',
-    features: FAMILIA_RECORRENTE_FEATURES,
+    features: QUADRIMESTRAL_RECORRENTE_FEATURES,
   },
   {
-    title: 'Fit Anual Crédito à vista',
-    price: '124,90',
-    unit: 'por mês',
-    badge: 'Economize R$ 180',
-    features: FAMILIA_AVISTA_FEATURES,
-  },
-  {
-    title: 'Quadrimestral',
-    price: '139,90',
-    unit: 'por mês',
+    title: 'Quadrimestral Crédito',
+    price: '119,90',
+    unit: 'por pessoa/mês',
+    badge: 'Economize R$ 80',
     features: [
       'Adesão grátis, sem taxa de matrícula',
-      '4 meses',
-      '1ª parcela à vista + 3x no crédito à vista',
+      '4 meses, para 1 pessoa ou mais',
+      '1ª mensalidade no débito ou Pix + R$ 359,70 em até 3x sem juros no crédito',
       'Cancelamento com 30 dias, sem multa',
       ...BIKE_CHECKINS,
     ],
@@ -77,10 +52,16 @@ const INDIVIDUAL: PlanSlide[] = [
     features: [
       'Adesão grátis, sem taxa de matrícula',
       'Sem fidelidade',
-      'Pagamento mensal',
+      'Pagamento à vista',
       ...BIKE_CHECKINS,
     ],
   },
+]
+
+const GRUPO_RECORRENTE: PlanSlide[] = [
+  { title: '2 pessoas', price: '134,90', unit: 'por pessoa/mês', features: QUADRIMESTRAL_RECORRENTE_FEATURES },
+  { title: '3 pessoas', price: '129,90', unit: 'por pessoa/mês', features: QUADRIMESTRAL_RECORRENTE_FEATURES },
+  { title: '4 pessoas ou mais', price: '124,90', unit: 'por pessoa/mês', features: QUADRIMESTRAL_RECORRENTE_FEATURES },
 ]
 
 const BIKE_INDOOR: PlanSlide[] = [
@@ -179,7 +160,7 @@ function PlanColumn({
               target="_blank"
               rel="noreferrer"
               onClick={() => trackEvent('whatsapp_click', { category, plan: current.title })}
-              className="mt-6 w-full cursor-pointer rounded-full px-6 py-3.5 text-center text-[0.68rem] font-bold uppercase tracking-[0.14em] plan-btn md:rounded-sm md:py-3 md:text-xs md:tracking-[0.15em] xl:mt-0"
+              className="mt-6 w-full cursor-pointer rounded-full px-6 py-3.5 text-center text-[0.68rem] font-bold uppercase tracking-[0.14em] plan-btn md:rounded-sm md:py-3 md:text-xs md:tracking-[0.15em] xl:mt-6"
             >
               Escolher {current.title}
             </a>
@@ -235,8 +216,7 @@ export function Plans() {
   const [categoryIndex, setCategoryIndex] = useState(0)
   const planCategories = [
     { category: 'Individual', slides: INDIVIDUAL },
-    { category: 'Família Recorrente', slides: FAMILIA_RECORRENTE },
-    { category: 'Família À vista', slides: FAMILIA_AVISTA },
+    { category: 'Família e amigos', slides: GRUPO_RECORRENTE },
     { category: 'Bike Indoor', slides: BIKE_INDOOR },
   ]
   const changeCategory = (direction: number) => {
@@ -269,7 +249,7 @@ export function Plans() {
             </div>
           </div>
         </div>
-        <div className="mt-10 hidden gap-6 md:grid md:grid-cols-2 xl:grid-cols-4 xl:auto-rows-fr">
+        <div className="mt-10 hidden gap-6 md:grid md:grid-cols-2 xl:grid-cols-3 xl:auto-rows-fr">
           {planCategories.map((plan) => (
             <PlanColumn key={plan.category} category={plan.category} slides={plan.slides} />
           ))}
